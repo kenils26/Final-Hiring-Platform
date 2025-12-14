@@ -65,7 +65,7 @@ const RecruiterDashboard = () => {
   const getStatusColor = (status) => {
     switch (status) {
       case 'Applied':
-        return '#3b82f6'; // blue-500
+        return '#22c55e'; // green-500
       case 'Under Review':
         return '#4b5563'; // gray-600
       case 'Interview':
@@ -82,7 +82,7 @@ const RecruiterDashboard = () => {
   const getStatusColorClass = (status) => {
     switch (status) {
       case 'Applied':
-        return 'bg-blue-500';
+        return 'bg-green-500';
       case 'Under Review':
         return 'bg-gray-600';
       case 'Interview':
@@ -144,8 +144,8 @@ const RecruiterDashboard = () => {
         {/* Total Jobs */}
         <div className="bg-white rounded-xl shadow p-5">
           <div className="flex items-center justify-between mb-3">
-            <div className="p-2.5 bg-blue-100 rounded-lg">
-              <FaBriefcase className="w-6 h-6 text-blue-600" />
+            <div className="p-2.5 bg-green-100 rounded-lg">
+              <FaBriefcase className="w-6 h-6 text-green-600" />
             </div>
             <span className="text-xs text-gray-500">Total</span>
           </div>
@@ -153,7 +153,7 @@ const RecruiterDashboard = () => {
           <p className="text-gray-600 text-sm mb-1">Total Jobs Posted</p>
           <div className="flex items-center justify-between mt-2">
             <span className="text-green-600 text-xs font-medium">{metrics.activeJobs} active</span>
-            <span className="text-blue-600 text-xs font-medium">+{metrics.jobsThisWeek} this week</span>
+            <span className="text-green-600 text-xs font-medium">+{metrics.jobsThisWeek} this week</span>
           </div>
         </div>
 
@@ -169,7 +169,7 @@ const RecruiterDashboard = () => {
           <p className="text-gray-600 text-sm mb-1">Total Applications</p>
           <div className="flex items-center justify-between mt-2">
             <span className="text-green-600 text-xs font-medium">+{metrics.applicationsThisWeek} this week</span>
-            <span className="text-blue-600 text-xs font-medium">{metrics.applicationsThisMonth} this month</span>
+            <span className="text-green-600 text-xs font-medium">{metrics.applicationsThisMonth} this month</span>
           </div>
         </div>
 
@@ -287,7 +287,7 @@ const RecruiterDashboard = () => {
                 <div className="w-full flex flex-col items-end justify-end space-y-0.5" style={{ height: '140px' }}>
                   {day.applications > 0 && (
                     <div
-                      className="w-full bg-blue-500 rounded-t transition-all hover:bg-blue-600"
+                      className="w-full bg-green-500 rounded-t transition-all hover:bg-green-600"
                       style={{ 
                         height: `${(day.applications / maxApplications) * 100}%`, 
                         minHeight: day.applications > 0 ? '4px' : '0px'
@@ -310,8 +310,8 @@ const RecruiterDashboard = () => {
         <div className="bg-white rounded-lg shadow p-5">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center space-x-2">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <FaUsers className="w-5 h-5 text-blue-600" />
+              <div className="p-2 bg-green-100 rounded-lg">
+                <FaUsers className="w-5 h-5 text-green-600" />
               </div>
               <h3 className="text-lg font-semibold text-gray-800">Recent Applications</h3>
             </div>
@@ -328,14 +328,14 @@ const RecruiterDashboard = () => {
               recentApplications.map((application, index) => (
                 <div 
                   key={index} 
-                  className="border-l-4 border-blue-500 pl-3 cursor-pointer hover:bg-gray-50 p-2 rounded"
+                  className="border-l-4 border-green-500 pl-3 cursor-pointer hover:bg-gray-50 p-2 rounded"
                   onClick={() => navigate(`/recruiter/applications/${application.id}`)}
                 >
                   <p className="font-medium text-gray-800 text-sm">{application.candidateName || 'Candidate'}</p>
                   <p className="text-xs text-gray-600 mt-0.5">{application.jobTitle || 'Job'}</p>
                   <div className="flex items-center justify-between mt-1">
                     <span className={`text-xs px-2 py-0.5 rounded-full ${
-                      application.status === 'Applied' ? 'bg-blue-100 text-blue-700' :
+                      application.status === 'Applied' ? 'bg-green-100 text-green-700' :
                       application.status === 'Under Review' ? 'bg-gray-100 text-gray-700' :
                       application.status === 'Interview' ? 'bg-orange-100 text-orange-700' :
                       application.status === 'Offer' ? 'bg-purple-100 text-purple-700' :

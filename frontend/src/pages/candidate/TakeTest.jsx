@@ -244,8 +244,8 @@ const TakeTest = () => {
             </div>
           </div>
           {test.passingPercentage !== null && (
-            <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-              <p className="text-sm text-blue-800">
+            <div className="mt-4 p-3 bg-green-50 border border-green-200 rounded-lg">
+              <p className="text-sm text-green-800">
                 <span className="font-semibold">Note:</span> You need to score above{' '}
                 <span className="font-bold">{parseFloat(test.passingPercentage).toFixed(1)}%</span> to be shortlisted for this position.
               </p>
@@ -291,7 +291,7 @@ const TakeTest = () => {
                           {question.question}
                         </p>
                         {question.category && (
-                          <span className="inline-block px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium">
+                          <span className="inline-block px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">
                             {question.category}
                           </span>
                         )}

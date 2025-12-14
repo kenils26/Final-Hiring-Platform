@@ -211,7 +211,7 @@ const BrowseJobs = () => {
 
         <div className="flex flex-wrap gap-2 mb-4">
           <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-            job.jobType === 'Full-time' ? 'bg-blue-100 text-blue-700' :
+            job.jobType === 'Full-time' ? 'bg-green-100 text-green-700' :
             job.jobType === 'Part-time' ? 'bg-green-100 text-green-700' :
             job.jobType === 'Contract' ? 'bg-purple-100 text-purple-700' :
             'bg-gray-100 text-gray-700'
@@ -220,7 +220,7 @@ const BrowseJobs = () => {
           </span>
           <span className={`px-3 py-1 rounded-full text-xs font-medium ${
             job.workMode === 'Remote' ? 'bg-green-100 text-green-700' :
-            job.workMode === 'Hybrid' ? 'bg-blue-100 text-blue-700' :
+            job.workMode === 'Hybrid' ? 'bg-green-100 text-green-700' :
             'bg-gray-100 text-gray-700'
           }`}>
             {job.workMode}

@@ -206,7 +206,7 @@ const Jobs = () => {
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-2 mb-3">
-                      <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">
+                      <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
                         {job.jobType}
                       </span>
                       <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">

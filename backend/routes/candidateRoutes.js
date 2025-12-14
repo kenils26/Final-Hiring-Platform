@@ -34,9 +34,15 @@ const {
   getTestResult,
   checkTestAvailability
 } = require('../controllers/candidateTestController');
+const {
+  getDashboardStats
+} = require('../controllers/candidateDashboardController');
 
 // All routes require candidate role
 router.use(requireCandidate);
+
+// Dashboard routes
+router.get('/dashboard/stats', getDashboardStats);
 
 // Profile routes
 router.put('/profile', updateCandidateProfile);

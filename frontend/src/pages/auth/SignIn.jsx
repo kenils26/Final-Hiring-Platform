@@ -8,7 +8,6 @@ const SignIn = () => {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
-    rememberMe: false,
   });
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -31,7 +30,6 @@ const SignIn = () => {
       const response = await signin({
         email: formData.email,
         password: formData.password,
-        rememberMe: formData.rememberMe,
       });
 
       if (response.success) {
@@ -106,26 +104,6 @@ const SignIn = () => {
             </div>
           </div>
 
-          {/* Remember Me & Forgot Password */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <input
-                id="rememberMe"
-                name="rememberMe"
-                type="checkbox"
-                checked={formData.rememberMe}
-                onChange={handleChange}
-                className="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded"
-              />
-              <label htmlFor="rememberMe" className="ml-2 block text-sm text-gray-700">
-                Remember Me
-              </label>
-            </div>
-            <Link to="/forgot-password" className="text-sm text-primary hover:underline">
-              Forgot Password?
-            </Link>
-          </div>
-
           {/* Error Message */}
           {error && (
             <div className="text-red-600 text-sm text-center">{error}</div>
@@ -165,7 +143,7 @@ const SignIn = () => {
               disabled
               className="w-full flex items-center justify-center px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-400 cursor-not-allowed opacity-60"
             >
-              <span className="text-blue-400 font-bold mr-2">in</span>
+              <span className="text-green-400 font-bold mr-2">in</span>
               LinkedIn
             </button>
           </div>

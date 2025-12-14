@@ -87,7 +87,7 @@ const Step4Resume = ({ onComplete, onBack, currentStep, totalSteps = 4 }) => {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div
           className={`border-2 border-dashed rounded-lg p-8 text-center ${
-            dragActive ? 'border-primary bg-blue-50' : 'border-gray-300'
+            dragActive ? 'border-primary bg-green-50' : 'border-gray-300'
           }`}
           onDragEnter={handleDrag}
           onDragLeave={handleDrag}

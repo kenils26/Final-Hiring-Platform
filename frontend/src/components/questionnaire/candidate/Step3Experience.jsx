@@ -147,8 +147,8 @@ const Step3Experience = ({ userData, onNext, onBack, currentStep, totalSteps = 4
       </div>
 
       {isFresher && (
-        <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-          <p className="text-sm text-blue-800">
+        <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+          <p className="text-sm text-green-800">
             <strong>You've indicated that you're a fresher.</strong> If you have any internships, projects, or freelance work, you can add them below. Otherwise, you can skip adding experience and proceed to the next step.
           </p>
         </div>

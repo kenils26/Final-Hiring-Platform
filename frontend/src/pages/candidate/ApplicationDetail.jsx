@@ -50,7 +50,7 @@ const ApplicationDetail = () => {
       case 'Interview':
         return 'bg-green-100 text-green-800';
       case 'Under Review':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-green-100 text-green-800';
       case 'Offer':
         return 'bg-purple-100 text-purple-800';
       case 'Rejected':
@@ -155,7 +155,7 @@ const ApplicationDetail = () => {
               <div className="flex flex-wrap gap-2 mb-3">
                 {application.job?.jobType && (
                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                    application.job.jobType === 'Full-time' ? 'bg-blue-100 text-blue-700' :
+                    application.job.jobType === 'Full-time' ? 'bg-green-100 text-green-700' :
                     application.job.jobType === 'Part-time' ? 'bg-green-100 text-green-700' :
                     application.job.jobType === 'Contract' ? 'bg-purple-100 text-purple-700' :
                     'bg-gray-100 text-gray-700'
@@ -166,7 +166,7 @@ const ApplicationDetail = () => {
                 {application.job?.workMode && (
                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                     application.job.workMode === 'Remote' ? 'bg-green-100 text-green-700' :
-                    application.job.workMode === 'Hybrid' ? 'bg-blue-100 text-blue-700' :
+                    application.job.workMode === 'Hybrid' ? 'bg-green-100 text-green-700' :
                     'bg-gray-100 text-gray-700'
                   }`}>
                     {application.job.workMode}

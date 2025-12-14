@@ -10,7 +10,6 @@ const CandidateSignUp = () => {
     email: '',
     password: '',
     confirmPassword: '',
-    agreeToTerms: false,
   });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -31,11 +30,6 @@ const CandidateSignUp = () => {
 
     if (formData.password !== formData.confirmPassword) {
       setError('Passwords do not match');
-      return;
-    }
-
-    if (!formData.agreeToTerms) {
-      setError('Please agree to Terms of Use and Privacy Policy');
       return;
     }
 
@@ -178,24 +172,6 @@ const CandidateSignUp = () => {
             </div>
           </div>
 
-          {/* Terms Checkbox */}
-          <div className="flex items-start">
-            <input
-              id="agreeToTerms"
-              name="agreeToTerms"
-              type="checkbox"
-              checked={formData.agreeToTerms}
-              onChange={handleChange}
-              className="mt-1 h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded"
-            />
-            <label htmlFor="agreeToTerms" className="ml-2 block text-sm text-gray-700">
-              I agree to{' '}
-              <Link to="/terms" className="text-primary hover:underline">Terms of Use</Link>
-              {' '}and{' '}
-              <Link to="/privacy" className="text-primary hover:underline">Privacy Policy</Link>
-            </label>
-          </div>
-
           {/* Error Message */}
           {error && (
             <div className="text-red-600 text-sm text-center">{error}</div>
@@ -235,7 +211,7 @@ const CandidateSignUp = () => {
               disabled
               className="w-full flex items-center justify-center px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-400 cursor-not-allowed opacity-60"
             >
-              <span className="text-blue-400 font-bold mr-2">in</span>
+              <span className="text-green-400 font-bold mr-2">in</span>
               LinkedIn
             </button>
           </div>
