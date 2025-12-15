@@ -12,7 +12,8 @@ import {
   FaUpload,
   FaFile,
   FaTimes,
-  FaBan
+  FaBan,
+  FaClock
 } from 'react-icons/fa';
 import { getJobById, applyForJob, toggleSaveJob } from '../../services/jobService';
 import { checkTestAvailability } from '../../services/candidateTestService';
@@ -245,6 +246,15 @@ const JobDetails = () => {
                     <FaCalendarAlt className="w-4 h-4 mr-2 text-gray-400" />
                     Posted on {formatDate(job.createdAt)}
                   </div>
+                  {job.applicationDeadline && (
+                    <div className={`flex items-center ${new Date(job.applicationDeadline) < new Date() ? 'text-red-600' : ''}`}>
+                      <FaClock className="w-4 h-4 mr-2 text-gray-400" />
+                      Deadline: {formatDate(job.applicationDeadline)}
+                      {new Date(job.applicationDeadline) < new Date() && (
+                        <span className="ml-2 text-xs font-medium">(Expired)</span>
+                      )}
+                    </div>
+                  )}
                   <div className="flex items-center">
                     <FaUser className="w-4 h-4 mr-2 text-gray-400" />
                     {job.experienceLevel}

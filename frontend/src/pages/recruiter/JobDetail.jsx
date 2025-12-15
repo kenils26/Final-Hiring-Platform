@@ -12,7 +12,8 @@ import {
   FaUsers,
   FaBuilding,
   FaTimes,
-  FaSpinner
+  FaSpinner,
+  FaClock
 } from 'react-icons/fa';
 import { getRecruiterJob, deleteJob } from '../../services/recruiterJobService';
 import { generateAptitudeTest, getRecruiterAptitudeTests } from '../../services/aptitudeTestService';
@@ -231,12 +232,12 @@ const JobDetail = () => {
                 <h1 className="text-2xl font-bold text-gray-800">{job.title}</h1>
                 <span
                   className={`px-3 py-1 rounded-full text-xs font-medium ${
-                    job.isActive
+                    (job.isActive && (!job.applicationDeadline || new Date(job.applicationDeadline) >= new Date()))
                       ? 'bg-green-100 text-green-800'
                       : 'bg-gray-100 text-gray-800'
                   }`}
                 >
-                  {job.isActive ? 'Active' : 'Closed'}
+                  {(job.isActive && (!job.applicationDeadline || new Date(job.applicationDeadline) >= new Date())) ? 'Active' : 'Closed'}
                 </span>
               </div>
               <p className="text-lg text-gray-600 mb-3">{job.companyName}</p>
@@ -249,6 +250,15 @@ const JobDetail = () => {
                   <FaCalendarAlt className="w-4 h-4 mr-2 text-gray-400" />
                   Posted on {formatDate(job.createdAt)}
                 </div>
+                {job.applicationDeadline && (
+                  <div className={`flex items-center ${new Date(job.applicationDeadline) < new Date() ? 'text-red-600' : ''}`}>
+                    <FaClock className="w-4 h-4 mr-2 text-gray-400" />
+                    Deadline: {formatDate(job.applicationDeadline)}
+                    {new Date(job.applicationDeadline) < new Date() && (
+                      <span className="ml-2 text-xs font-medium">(Expired)</span>
+                    )}
+                  </div>
+                )}
                 <div className="flex items-center">
                   <FaUser className="w-4 h-4 mr-2 text-gray-400" />
                   {job.experienceLevel}

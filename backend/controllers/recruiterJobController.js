@@ -19,20 +19,43 @@ const getRecruiterJobs = async (req, res) => {
       recruiterId: recruiter.id
     };
 
+    // Build search conditions
+    const searchConditions = [];
     if (search) {
-      where[Op.or] = [
-        { title: { [Op.iLike]: `%${search}%` } },
-        { companyName: { [Op.iLike]: `%${search}%` } },
-        { description: { [Op.iLike]: `%${search}%` } }
-      ];
+      searchConditions.push({
+        [Op.or]: [
+          { title: { [Op.iLike]: `%${search}%` } },
+          { companyName: { [Op.iLike]: `%${search}%` } },
+          { description: { [Op.iLike]: `%${search}%` } }
+        ]
+      });
     }
 
+    // Build status conditions
     if (status && status !== 'All') {
       if (status === 'Active') {
         where.isActive = true;
-      } else if (status === 'Inactive') {
-        where.isActive = false;
+        // Also exclude jobs with expired deadlines
+        const now = new Date();
+        searchConditions.push({
+          [Op.or]: [
+            { applicationDeadline: null },
+            { applicationDeadline: { [Op.gte]: now } }
+          ]
+        });
+      } else if (status === 'Inactive' || status === 'Closed') {
+        searchConditions.push({
+          [Op.or]: [
+            { isActive: false },
+            { applicationDeadline: { [Op.lt]: new Date() } }
+          ]
+        });
       }
+    }
+
+    // Combine all conditions with AND
+    if (searchConditions.length > 0) {
+      where[Op.and] = searchConditions;
     }
 
     const offset = (parseInt(page) - 1) * parseInt(limit);
@@ -67,9 +90,20 @@ const getRecruiterJobs = async (req, res) => {
       countsMap[item.jobId] = parseInt(item.count);
     });
 
+    // Check deadline and update isActive status
+    const now = new Date();
     const jobsWithCounts = jobs.map(job => {
       const jobData = job.toJSON();
       jobData.applicationCount = countsMap[job.id] || 0;
+      
+      // If deadline has passed, set isActive to false
+      if (jobData.applicationDeadline) {
+        const deadline = new Date(jobData.applicationDeadline);
+        if (deadline < now) {
+          jobData.isActive = false;
+        }
+      }
+      
       return jobData;
     });
 
@@ -134,6 +168,15 @@ const getRecruiterJob = async (req, res) => {
 
     const jobData = job.toJSON();
     jobData.applicationCount = applicationCount;
+    
+    // If deadline has passed, set isActive to false
+    if (jobData.applicationDeadline) {
+      const now = new Date();
+      const deadline = new Date(jobData.applicationDeadline);
+      if (deadline < now) {
+        jobData.isActive = false;
+      }
+    }
 
     res.json({
       success: true,

@@ -115,6 +115,15 @@ const getJobs = async (req, res) => {
       jobData.isApplied = appliedJobIds.includes(job.id);
       jobData.matchScore = 0;
       jobData.isRecommended = false;
+      
+      // If deadline has passed, set isActive to false
+      if (jobData.applicationDeadline) {
+        const deadline = new Date(jobData.applicationDeadline);
+        if (deadline < now) {
+          jobData.isActive = false;
+        }
+      }
+      
       return jobData;
     });
 
@@ -243,6 +252,15 @@ const getJobById = async (req, res) => {
         status: application.status,
         appliedAt: application.appliedAt
       };
+    }
+    
+    // If deadline has passed, set isActive to false
+    if (jobData.applicationDeadline) {
+      const now = new Date();
+      const deadline = new Date(jobData.applicationDeadline);
+      if (deadline < now) {
+        jobData.isActive = false;
+      }
     }
 
     res.json({
