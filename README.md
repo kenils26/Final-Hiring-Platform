@@ -1,4 +1,4 @@
-# Fig Hiring Platform
+# AI powered Hiring Platform
 
 An all-in-one hiring platform for Candidates and Recruiters built with Node.js, Express, PostgreSQL, Sequelize, React, and Tailwind CSS.
 
